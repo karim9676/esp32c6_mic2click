@@ -1,0 +1,17 @@
+# 1) go to your esp-idf folder
+cd ~/esp/v5.5.1/esp-idf
+
+# 2) (first time on this machine) install tools for esp32c6
+./install.sh esp32c6
+
+# 3) export environment for this shell
+. ./export.sh       # (note the leading dot + space)
+
+# 4) verify
+idf.py --version
+
+
+# Simple TCP sink that writes raw PCM to a file
+# (hit Ctrl+C to stop; play with: sox -t raw -b 16 -e signed -c 1 -r 16000 out.pcm -d)
+nc -l -p 5000 > out.pcm
+
